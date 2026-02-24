@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NoorSys — Flexible ERP & Business Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1722;--card:#0b1220;--muted:#9aa4b2;--accent:#6ee7b7;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:linear-gradient(180deg,#071023 0%, #071b2b 100%);color:#eef2f7;line-height:1.5}
+    .container{max-width:1100px;margin:40px auto;padding:28px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+    .badge{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;color:var(--accent);font-weight:700;font-size:13px}
+    h1{font-size:36px;margin:12px 0 6px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:20px;box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{background:var(--accent);color:#042027;padding:12px 16px;border-radius:10px;font-weight:700;border:none;cursor:pointer}
+    .btn.alt{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .feature{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.02)}
+    .feature h4{margin:8px 0}
+    .faq{margin-top:28px}
+
+    .accordion-item{border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid rgba(255,255,255,0.03)}
+    .acc-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;cursor:pointer}
+    .acc-q{font-weight:600}
+    .acc-body{padding:0 16px 16px;display:none;color:var(--muted)}
+
+    .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+    .small{font-size:14px;color:var(--muted)}
+
+    footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .grid-two{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){.features{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <span class="badge">NoorSys</span>
+        <h1>Flexible ERP, Websites & Business Support — made simple</h1>
+        <p class="lead">NoorSys helps companies — from startups to enterprises — run smarter by connecting every department into one flexible, secure view. Monitor operations, sales, and finance from anywhere.</p>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px">Why choose NoorSys?</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--muted)">
+            <li>One-click visibility across departments</li>
+            <li>Custom ERP and website tailored to your workflow</li>
+            <li>On-site business analysis and secure data handling</li>
+          </ul>
+          <div class="cta">
+            <button class="btn">Request a Demo</button>
+            <button class="btn alt">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Quick facts</h3>
+        <div style="display:flex;gap:12px;margin-top:14px;flex-direction:column">
+          <div class="small"><strong>Services:</strong> Website, Marketing, Custom ERP, Finance analysis, Executive dashboards</div>
+          <div class="small"><strong>Typical delivery:</strong> ~3 months (depends on scope)</div>
+          <div class="small"><strong>Pricing:</strong> Competitive vs. international providers — depends on chosen modules</div>
+          <div class="small"><strong>Payment:</strong> 59% up-front, balance on delivery (bank transfer / RTGS / NPBS)</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="features">
+      <div class="feature card">
+        <h4>Custom ERP</h4>
+        <p class="small">Department-wise modules connected through a single app — tailored blueprints based on field analysis.</p>
+      </div>
+      <div class="feature card">
+        <h4>Website & Marketing</h4>
+        <p class="small">Modern websites and digital marketing to showcase and grow your business.</p>
+      </div>
+      <div class="feature card">
+        <h4>Finance & Reporting</h4>
+        <p class="small">Financial analysis, detection of weak areas, and dashboards for executives to act fast.</p>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2 style="margin-bottom:12px">Frequently Asked Questions</h2>
+
+      <!-- Accordion items copied from PDF's Q&A and rewritten for clarity -->
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">What is NoorSys?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>NoorSys builds flexible systems so companies can manage buyers, operations and reporting with one click. We connect supply chain and business data into a single, easy-to-use platform tailored to your needs.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">What services does NoorSys provide?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>We provide: website development, digital marketing, custom ERP systems, finance analysis and executive dashboards that let business owners monitor operations from anywhere.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">Mission & Vision?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>Mission: Help companies of every size grow with flexible, affordable systems. Vision: Connect businesses worldwide so they can rely on NoorSys for consistent support and scalable solutions.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">How do you do business analysis?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>We collect data by visiting each department, document workflows, and identify gaps. Then we create department-wise modules and a blueprint for an integrated ERP — iterating with your management until it fits your needs.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">How secure is our data with NoorSys?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>Sensitive data is handled only by designated management staff and zone-aligned personnel. We follow internal procedures to keep your data secure and confidential.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">What if the solution doesn’t work?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>We perform field analysis and design the system based on real workflows. Our approach reduces risk — if adjustments are needed, we revise the blueprint and implementation until it meets your objectives.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">Terms & Conditions (payment)?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>Standard approach: 59% up-front, remainder on completion. We provide a PI (proforma invoice); client signs and pays via bank transfer (RTGS/NPBS). Specific T&C can be customized per contract.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">Installation & timeline?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>Typical delivery can be around 3 months depending on company size and scope. Exact timelines are agreed after the analysis phase.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">Pricing and additional costs?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>Pricing is competitive compared to international providers and depends on the services and customizations you choose. Any extra work outside the PI will be billed via an additional PI.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">How do you collect data?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>We visit departments, observe workflows, interview staff, and then validate findings with top management to ensure the ERP supports real needs.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">How will you train our people?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>We provide customized training videos plus live sessions — typically a 3-week programme with two 1-hour classes per week — and ongoing phone support for urgent issues.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">Are you a real company?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>We welcome you to review our past projects and client references. Our work history demonstrates our capability — we encourage prospective clients to evaluate our portfolio.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item card">
+        <div class="acc-head" data-toggle>
+          <div class="acc-q">What if you can’t deliver?</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <p>We staff projects with experienced technicians and require cooperation from client teams. If issues arise, we escalate internally and propose corrective plans until the project succeeds.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="grid-two">
+      <div class="card">
+        <h3 style="margin-top:0">Milestones & Delivery</h3>
+        <ol style="padding-left:18px;color:var(--muted)">
+          <li>Field data collection & interviews</li>
+          <li>Blueprint & module design</li>
+          <li>Development & staged demos</li>
+          <li>Training, handover & support</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Get in touch</h3>
+        <p class="small">Email: <strong>info@noorsys.example</strong></p>
+        <p class="small">Phone: <strong>+880 1XXX-XXXXXX</strong></p>
+        <p class="small">Or <a href="#" style="color:var(--accent);text-decoration:none">request a demo</a> and we will contact you.</p>
+      </div>
+    </div>
+
+    <footer class="small">© NoorSys — Built with care. Questions converted from client brief.</footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-toggle]').forEach(head=>{
+      head.addEventListener('click',()=>{
+        const body = head.nextElementSibling;
+        const open = body.style.display === 'block';
+        document.querySelectorAll('.acc-body').forEach(b=>b.style.display='none');
+        document.querySelectorAll('.acc-icon').forEach(i=>i.textContent='+');
+        if(!open){ body.style.display='block'; head.querySelector('.acc-icon').textContent='−'; }
+      })
+    })
+  </script>
+</body>
+</html>

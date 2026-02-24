@@ -75,3 +75,7 @@ def filter_products(request):
         })
     
     return JsonResponse({'products': products_data})
+
+
+def noorsys(request):
+    return render(request, 'parent/noorsys.html')
