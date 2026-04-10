@@ -1,3 +1,5 @@
+{% load static %}
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -324,7 +326,7 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo">
-    <img src="NOORSYS__1_.png" alt="NoorSys logo">
+   <img src="{% static 'images/noorsys_logo.png' %}" alt="NoorSys logo">
   </div>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
@@ -649,7 +651,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">
-    <img src="NOORSYS__1_.png" alt="NoorSys">
+    <img src="{% static 'images/noorsys_logo.png' %}" alt="NoorSys">
     <span style="font-family:var(--mono);font-size:13px;color:var(--muted2)">NoorSys</span>
   </div>
   <div class="footer-copy">© 2025 NoorSys — Built with care.</div>
