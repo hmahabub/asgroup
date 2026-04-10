@@ -1,6 +1,10 @@
 from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
 from .models import Company, Product, ProductCategory, Review, ContactInfo
+import os
+from django.http import FileResponse, Http404
+from django.conf import settings
+
 
 def index(request):
     companies = Company.objects.all()
@@ -78,4 +82,22 @@ def filter_products(request):
 
 
 def noorsys(request):
-    return render(request, 'parent/noorsys.html')
+    return render(request, 'parent/noorsys2.html')
+
+def download_profile(request):
+    """
+    Serve the NoorSys company profile file as a forced download.
+    Place your file at:  <MEDIA_ROOT>/profile/NoorSys_Profile.pptx
+    (or .pdf — update PROFILE_FILENAME below to match your actual filename)
+    """
+    PROFILE_FILENAME = "NoorSys_Profile.pptx"   # ← change to your actual filename
+    file_path = os.path.join(settings.MEDIA_ROOT, "profile", PROFILE_FILENAME)
+    if not os.path.exists(file_path):
+        raise Http404("Profile file not found.")
+ 
+    response = FileResponse(
+        open(file_path, "rb"),
+        as_attachment=True,               # forces browser Save-As dialog
+        filename=PROFILE_FILENAME,
+    )
+    return response

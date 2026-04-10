@@ -9,4 +9,5 @@ urlpatterns = [
     path('anomyo/', views.anomyo, name='anomyo'),
     path('noorsys/', views.noorsys, name='noorsys'),
     path('api/filter-products/', views.filter_products, name='filter_products'),
+    path("noorsys/download-profile/", views.download_profile, name="download_profile"),
 ]
