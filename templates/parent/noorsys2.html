@@ -53,6 +53,8 @@
     .nav-cta { background: var(--purple); color: #fff; border: none; padding: 8px 18px; border-radius: 6px; font-family: var(--mono); font-size: 13px; cursor: pointer; font-weight: 600; transition: background .2s; }
     .nav-cta:hover { background: var(--purple-light); }
 
+    .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 22px; line-height: 1; padding: 8px; cursor: pointer; }
+
     /* ── HERO ── */
     .hero-wrapper {
       position: relative; overflow: hidden;
@@ -312,7 +314,15 @@
       .pipeline::before { display: none; }
       .infographic-grid { grid-template-columns: 1fr; }
       .faq-grid { grid-template-columns: 1fr; }
-      nav .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-cta { margin-left: auto; margin-right: 8px; }
+      nav .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: 8px 20px;
+        background: var(--surface); border-bottom: 1px solid var(--border);
+      }
+      nav .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px 0; }
     }
     @media (max-width: 520px) {
       section { padding: 60px 20px; }
@@ -328,13 +338,14 @@
   <div class="nav-logo">
    <img src="{% static 'images/noorsys_logo.png' %}" alt="NoorSys logo">
   </div>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
     <li><a href="#services">Services</a></li>
     <li><a href="#how">Process</a></li>
     <li><a href="#pricing">Pricing</a></li>
     <li><a href="#faq">FAQ</a></li>
   </ul>
   <a href="/noorsys/download-profile/" class="nav-cta" style="text-decoration:none">Download Profile</a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
 </nav>
 
 <!-- HERO -->
@@ -350,7 +361,6 @@
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.97a.749.749 0 1 1 1.06 1.061l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.061z"/></svg>
         Download our Profile
       </a>
-      </button>
       <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"/></svg>
         View Services
@@ -633,7 +643,7 @@
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.97a.749.749 0 1 1 1.06 1.061l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.061z"/></svg>
         Download our Profile
       </a>
-      <button class="btn-secondary">Contact Sales</button>
+      <a href="mailto:akib.zawad@asgroupbd.com?subject=NoorSys%20enquiry" class="btn-secondary" style="text-decoration:none">Contact Sales</a>
     </div>
     <div class="contact-chips">
       <div class="chip">
@@ -663,10 +673,41 @@
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
+  // FAQ: one answer open at a time
   document.querySelectorAll('[data-faq]').forEach(head => {
     head.addEventListener('click', () => {
       const body = head.nextElementSibling;
       const open = body.style.display === 'block';
       document.querySelectorAll('.faq-body').forEach(b => b.style.display = 'none');
-      docum
+      document.querySelectorAll('[data-faq]').forEach(h => {
+        h.setAttribute('aria-expanded', 'false');
+        h.querySelector('.faq-icon').textContent = '+';
+      });
+      if (!open) {
+        body.style.display = 'block';
+        head.setAttribute('aria-expanded', 'true');
+        head.querySelector('.faq-icon').textContent = '−';
+      }
+    });
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-expanded', 'false');
+    head.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); head.click(); }
+    });
+  });
+
+  // Mobile menu
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+  }
+  navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+</script>
+</body>
+</html>
